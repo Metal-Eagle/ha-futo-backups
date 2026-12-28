@@ -1,0 +1,4 @@
+# This version brings Home Assistant 2026.10.4, the oldest one that hacs.json allows.
+pytest-homeassistant-custom-component==0.13.375
+habluetooth==7.1.2
+pytest-xdist

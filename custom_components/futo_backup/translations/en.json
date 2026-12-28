@@ -1,0 +1,79 @@
+{
+  "config": {
+    "step": {
+      "choose": {
+        "title": "Which backup?",
+        "menu_options": {
+          "new": "Start a new backup",
+          "existing": "Open an existing backup with its recovery key"
+        }
+      },
+      "new": {
+        "title": "Save your recovery key",
+        "description": "`{key}`\n\nSave this key in a password manager **and on paper outside the house**. Without it, nobody can open your backups, not even FUTO.\n\nThen type or paste the key again.",
+        "data": {
+          "repeat": "Recovery key"
+        }
+      },
+      "existing": {
+        "title": "Open an existing backup",
+        "description": "This only works for backups made by this integration, not for those of Immich or the FUTO apps.",
+        "data": {
+          "repository_id": "Backup",
+          "recovery_key": "Recovery key"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in at FUTO again",
+        "description": "FUTO no longer accepts the connection, or this version needs a new permission. Sign in again to go on with the same backup."
+      }
+    },
+    "error": {
+      "cannot_connect": "That did not work. The Home Assistant log says why.",
+      "key_differs": "This is not the key above.",
+      "wrong_key": "This key does not open that backup."
+    },
+    "abort": {
+      "already_configured": "This backup is already connected.",
+      "cannot_connect": "Could not reach FUTO.",
+      "reauth_successful": "FUTO Backups is connected again.",
+      "login_failed": "FUTO did not approve the sign-in, or it took longer than 10 minutes. Try again.",
+      "other_account": "That is another FUTO account. Sign in with the account of this backup."
+    },
+    "progress": {
+      "login": "Open [FUTO]({url}) and check that it shows this code:\n\n**{code}**\n\nApprove it there. This page continues by itself."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "overdue": {
+        "name": "Overdue"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "never": "Never backed up",
+          "incomplete": "Started, not finished",
+          "complete": "Complete",
+          "warn": "Complete with warnings",
+          "failed": "Failed",
+          "cancelled": "Cancelled"
+        }
+      },
+      "last_backup": {
+        "name": "Last backup"
+      },
+      "size": {
+        "name": "Size at FUTO"
+      },
+      "duration": {
+        "name": "Duration of last backup"
+      },
+      "total_size": {
+        "name": "Total size at FUTO"
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "config": {
+    "step": {
+      "choose": {
+        "title": "Welke back-up?",
+        "menu_options": {
+          "new": "Een nieuwe back-up beginnen",
+          "existing": "Een bestaande back-up openen met de herstelsleutel"
+        }
+      },
+      "new": {
+        "title": "Bewaar je herstelsleutel",
+        "description": "`{key}`\n\nBewaar deze sleutel in een wachtwoordmanager **en op papier buiten het huis**. Zonder deze sleutel kan niemand je back-ups openen, ook FUTO niet.\n\nTyp of plak de sleutel daarna nog een keer.",
+        "data": {
+          "repeat": "Herstelsleutel"
+        }
+      },
+      "existing": {
+        "title": "Een bestaande back-up openen",
+        "description": "Dit werkt alleen voor back-ups van deze integratie, niet voor die van Immich of de FUTO-apps.",
+        "data": {
+          "repository_id": "Back-up",
+          "recovery_key": "Herstelsleutel"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Opnieuw inloggen bij FUTO",
+        "description": "FUTO accepteert de koppeling niet meer, of deze versie heeft een nieuw recht nodig. Log opnieuw in om met dezelfde back-up verder te gaan."
+      }
+    },
+    "error": {
+      "cannot_connect": "Dat is niet gelukt. In het logboek van Home Assistant staat waarom.",
+      "key_differs": "Dit is niet de sleutel hierboven.",
+      "wrong_key": "Deze sleutel opent die back-up niet."
+    },
+    "abort": {
+      "already_configured": "Deze back-up is al gekoppeld.",
+      "cannot_connect": "FUTO is niet bereikbaar.",
+      "reauth_successful": "FUTO Backups is weer gekoppeld.",
+      "login_failed": "FUTO heeft de login niet goedgekeurd, of het duurde langer dan 10 minuten. Probeer het opnieuw.",
+      "other_account": "Dat is een ander FUTO-account. Log in met het account van deze back-up."
+    },
+    "progress": {
+      "login": "Open [FUTO]({url}) en controleer of daar deze code staat:\n\n**{code}**\n\nKeur de code daar goed. Deze pagina gaat vanzelf verder."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "overdue": {
+        "name": "Te laat"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "never": "Nog nooit gemaakt",
+          "incomplete": "Gestart, niet afgerond",
+          "complete": "Voltooid",
+          "warn": "Voltooid met waarschuwingen",
+          "failed": "Mislukt",
+          "cancelled": "Geannuleerd"
+        }
+      },
+      "last_backup": {
+        "name": "Laatste back-up"
+      },
+      "size": {
+        "name": "Grootte bij FUTO"
+      },
+      "duration": {
+        "name": "Duur van laatste back-up"
+      },
+      "total_size": {
+        "name": "Totale grootte bij FUTO"
+      }
+    }
+  }
+}

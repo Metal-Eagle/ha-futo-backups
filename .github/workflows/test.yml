@@ -1,0 +1,35 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Install restic and rest-server
+        run: |
+          base=https://github.com/restic
+          curl -fsSL -o restic.bz2 $base/restic/releases/download/v0.20.0/restic_0.20.0_linux_amd64.bz2
+          curl -fsSL -o rest-server.tar.gz $base/rest-server/releases/download/v0.15.0/rest-server_0.15.0_linux_amd64.tar.gz
+          sha256sum -c <<'SUMS'
+          0ccd9fa7885074a24603b051e01bf9bd8b5e45d6a1791e9d9887e9e9372107f7  restic.bz2
+          822e3d7211077305ec358a8c6548ef46307ae53f71bc6a4a6da72ac53e35e007  rest-server.tar.gz
+          SUMS
+          mkdir "$HOME/bin"
+          bunzip2 -c restic.bz2 > "$HOME/bin/restic"
+          tar -xzf rest-server.tar.gz --strip-components=1 -C "$HOME/bin" rest-server_0.15.0_linux_amd64/rest-server
+          chmod +x "$HOME"/bin/*
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+      - run: pip install -r requirements_test.txt
+      - run: pytest tests -n 4
