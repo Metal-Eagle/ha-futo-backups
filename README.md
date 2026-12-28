@@ -1,4 +1,4 @@
-# FUTO Backups for Home Assistant (unofficial)
+# FUTO Backups for Home Assistant
 
 I wanted my Home Assistant backups at [FUTO Backups](https://backups.futo.cloud), just like you can do with Google
 Drive. That did not exist the way I wanted it, so I made this integration. You sign in with your FUTO account and FUTO

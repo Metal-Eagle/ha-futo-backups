@@ -1,6 +1,6 @@
 {
   "domain": "futo_backup",
-  "name": "FUTO Backups (Unofficial)",
+  "name": "FUTO Backups",
   "after_dependencies": ["backup"],
   "codeowners": ["@Metal-Eagle"],
   "config_flow": true,
@@ -9,5 +9,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/Metal-Eagle/ha-futo-backups/issues",
   "requirements": [],
-  "version": "0.5.0"
+  "version": "0.5.1"
 }
