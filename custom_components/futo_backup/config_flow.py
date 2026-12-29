@@ -11,12 +11,14 @@ import voluptuous as vol
 from homeassistant.config_entries import SOURCE_REAUTH, ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_TOKEN
 from homeassistant.core import callback
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.aiohttp_client import async_create_clientsession
 from homeassistant.helpers.selector import (
     SelectOptionDict,
     SelectSelector,
     SelectSelectorConfig,
     TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
 )
 
 from . import async_make_restic
@@ -30,6 +32,7 @@ _LOGGER = logging.getLogger(__name__)
 _ALPHABET = "234567ACDEFGHJKMNPQRSTUVWXYZ"
 _REPEAT = "repeat"
 _NAME = "Home Assistant"
+_KEY_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
 
 
 def new_key() -> str:
@@ -69,7 +72,8 @@ class FutoConfigFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Sign in at FUTO with a code."""
         if self._login_task is None:
-            self._api = FutoApi(async_get_clientsession(self.hass))
+            # Its own session, so the sign-in cookies stay out of the one other integrations share.
+            self._api = FutoApi(async_create_clientsession(self.hass))
             try:
                 self._login = await self._api.start_login()
             except FutoError as err:
@@ -119,7 +123,7 @@ class FutoConfigFlow(ConfigFlow, domain=DOMAIN):
                     return await self._finish(self._repository, self._key)
         return self.async_show_form(
             step_id="new",
-            data_schema=vol.Schema({vol.Required(_REPEAT): TextSelector()}),
+            data_schema=vol.Schema({vol.Required(_REPEAT): _KEY_SELECTOR}),
             errors=errors,
             description_placeholders={"key": self._key},
         )
@@ -149,7 +153,7 @@ class FutoConfigFlow(ConfigFlow, domain=DOMAIN):
         schema = vol.Schema(
             {
                 vol.Required(CONF_REPOSITORY): SelectSelector(SelectSelectorConfig(options=options)),
-                vol.Required(CONF_KEY): TextSelector(),
+                vol.Required(CONF_KEY): _KEY_SELECTOR,
             }
         )
         return self.async_show_form(

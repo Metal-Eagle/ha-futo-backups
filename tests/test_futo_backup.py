@@ -8,6 +8,7 @@ import pytest
 from homeassistant.components.backup import AgentBackup, BackupAgentError, BackupNotFound
 from homeassistant.components.backup.const import DATA_MANAGER
 from homeassistant.config_entries import ConfigEntryState
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.setup import async_setup_component
 
 from custom_components.futo_backup.backup import FutoBackupAgent, _pack
@@ -244,6 +245,23 @@ async def test_sign_in_refused_or_closed(hass, futo):
     hass.config_entries.flow.async_abort(flow["flow_id"])
     await hass.async_block_till_done()
     assert futo.sessions == set() and futo.tokens == {} and futo.repos == []
+
+
+async def test_sign_in_has_its_own_cookies(hass, futo):
+    flow = await hass.config_entries.flow.async_init(D, context={"source": "user"})
+    session = hass.config_entries.flow._progress[flow["flow_id"]]._api._session
+    assert session.cookie_jar is not async_get_clientsession(hass).cookie_jar
+    hass.config_entries.flow.async_abort(flow["flow_id"])
+    await hass.async_block_till_done()
+
+
+@pytest.mark.parametrize(("step", "field"), [("new", "repeat"), ("existing", "recovery_key")])
+async def test_recovery_key_is_hidden_while_typing(hass, futo, step, field):
+    flow = await login(hass, await hass.config_entries.flow.async_init(D, context={"source": "user"}))
+    flow = await hass.config_entries.flow.async_configure(flow["flow_id"], {"next_step_id": step})
+    assert flow["data_schema"].schema[field].config["type"] == "password"
+    hass.config_entries.flow.async_abort(flow["flow_id"])
+    await hass.async_block_till_done()
 
 
 async def test_futo_down(hass, futo):
