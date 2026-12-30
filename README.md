@@ -10,9 +10,9 @@ This is a hobby project, it is not made or supported by FUTO.
 
 ## Install
 
-[![Open this repository in the Home Assistant Marketplace (HACS).](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Metal-Eagle&repository=ha-futo-backups&category=integration)
+[![Open this repository in the Home Assistant Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Metal-Eagle&repository=ha-futo-backups&category=integration)
 
-1. Click the button, download the integration and restart Home Assistant.
+1. Click the button, or search for **FUTO Backups** in the Marketplace. Download it and restart Home Assistant.
 2. Now add it with this button, or go to **Settings > Devices & services > Add integration > FUTO Backups**:
 
    [![Add the integration to Home Assistant.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=futo_backup)
@@ -23,9 +23,8 @@ This is a hobby project, it is not made or supported by FUTO.
 
 Please try a restore or a download once, before you count on it.
 
-You need Home Assistant 2026.10.4 or newer, on a 64-bit Intel/AMD or ARM machine. If the first button does not work, add
-`https://github.com/Metal-Eagle/ha-futo-backups` as a custom repository in HACS (type: Integration). Or just copy
-`custom_components/futo_backup` to `/config/custom_components/`.
+You need Home Assistant 2026.10.4 or newer, on a 64-bit Intel/AMD or ARM machine. Without the
+Marketplace you can copy `custom_components/futo_backup` to `/config/custom_components/`.
 
 ## What it does
 
