@@ -1,0 +1,30 @@
+name: Release
+
+# Push a version tag: this makes a draft release with the zip attached. Then add the notes and publish it.
+# The Marketplace installs the zip, so a release without it can not be installed.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Make a draft release with the zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(jq -r .version custom_components/futo_backup/manifest.json)
+          if [ "$TAG" != "v$version" ]; then
+            echo "Tag $TAG does not match version $version in manifest.json"
+            exit 1
+          fi
+          # The files go in the root of the zip, the Marketplace unpacks it in custom_components/futo_backup.
+          git archive --format=zip -o futo_backup.zip "HEAD:custom_components/futo_backup"
+          gh release create "$TAG" futo_backup.zip --draft --verify-tag --title "$version" --generate-notes

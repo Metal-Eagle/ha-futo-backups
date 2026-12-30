@@ -1,5 +1,7 @@
 {
   "name": "FUTO Backups",
   "homeassistant": "2026.10.4",
-  "hide_default_branch": true
+  "hide_default_branch": true,
+  "zip_release": true,
+  "filename": "futo_backup.zip"
 }
