@@ -64,5 +64,4 @@ your PATH and run `pytest tests -n 4`.
 
 ## License
 
-My code is [MIT](LICENSE). The icon is not mine, it is the FUTO Backups icon (I only resized it) and it has
-[FUTO's own license](custom_components/futo_backup/LICENSE-ICON), for non-commercial use only.
+[MIT](LICENSE), including the icon.
